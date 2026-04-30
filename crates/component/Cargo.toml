@@ -1,0 +1,22 @@
+[package]
+name = "json-gpui-component"
+description = "Batteries-included component pack wrapping gpui-component widgets as a json-gpui registry."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[lib]
+path = "src/json_gpui_component.rs"
+
+[dependencies]
+json-gpui-core = { workspace = true }
+json-gpui = { workspace = true }
+gpui = { workspace = true }
+gpui-component = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+schemars = { workspace = true }
+anyhow = { workspace = true }

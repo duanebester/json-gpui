@@ -1,0 +1,23 @@
+[package]
+name = "chat"
+version = { workspace = true }
+edition = { workspace = true }
+license = { workspace = true }
+publish = false
+
+[[bin]]
+name = "chat"
+path = "src/main.rs"
+
+[dependencies]
+json-gpui = { workspace = true }
+json-gpui-component = { workspace = true }
+gpui = { workspace = true }
+gpui-component = { workspace = true }
+
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+
+smol = { workspace = true }
+smolhttp = { workspace = true }

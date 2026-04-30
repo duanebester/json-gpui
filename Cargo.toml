@@ -1,0 +1,50 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/core",
+    "crates/render",
+    "crates/component",
+    "examples/hello",
+    "examples/chat",
+]
+
+[workspace.package]
+version = "0.0.2"
+edition = "2024"
+license = "Apache-2.0"
+repository = "https://github.com/duanebester/json-gpui"
+authors = ["Duane Bester"]
+rust-version = "1.85"
+
+[workspace.dependencies]
+# Internal crates
+json-gpui-core = { path = "crates/core", version = "0.0.2" }
+json-gpui = { path = "crates/render", version = "0.0.2" }
+json-gpui-component = { path = "crates/component", version = "0.0.2" }
+
+# Serialization / schema
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+schemars = "0.8"
+jsonptr = "0.6"
+
+# Errors / utilities
+anyhow = "1"
+thiserror = "1"
+parking_lot = "0.12"
+
+# Async / HTTP (used by examples/chat)
+smol = "2.0.2"
+smolhttp = "1.1.0"
+
+# GPUI ecosystem (matched to gpui-component / chatai)
+gpui = "0.2"
+gpui-component = "0.5"
+gpui-component-assets = "0.5"
+
+[profile.dev]
+opt-level = 0
+
+[profile.release]
+opt-level = 3
+lto = "thin"
