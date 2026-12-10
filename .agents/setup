@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Prepares a Debian 12 Amp orb to build and test json-gpui. Idempotent: a warm
+# snapshot skips installed packages and reuses the cargo registry and target dir.
+set -euo pipefail
+
+step() { echo "==> $1 ($(date +%T))"; }
+
+# GPUI's Linux backend links against these (list follows Zed's script/linux).
+packages=(
+    build-essential clang cmake pkg-config curl git
+    libasound2-dev libfontconfig-dev libwayland-dev libx11-xcb-dev
+    libxkbcommon-x11-dev libssl-dev libzstd-dev libvulkan1 libsqlite3-dev
+)
+missing=()
+for package in "${packages[@]}"; do
+    dpkg -s "$package" >/dev/null 2>&1 || missing+=("$package")
+done
+if [ "${#missing[@]}" -gt 0 ]; then
+    step "Installing ${missing[*]}"
+    sudo apt-get update -qq
+    sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
+        "${missing[@]}"
+fi
+
+if [ ! -x "$HOME/.cargo/bin/rustup" ]; then
+    step "Installing rustup"
+    curl --proto '=https' --tlsv1.2 -sSf --compressed https://sh.rustup.rs |
+        sh -s -- -y --profile minimal --component clippy,rustfmt
+fi
+export PATH="$HOME/.cargo/bin:$PATH"
+rustup update stable --no-self-update >/dev/null
+
+# Build everything once so the snapshot carries a warm target dir.
+step "Building workspace"
+cargo build --workspace --all-targets --locked
+step "Done"
